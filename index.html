@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedStock - Health Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <!-- BRAND -->
+    <div class="brand">
+        <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>
+                <path d="M7.5 12h3l1.5-3 2 6 1.5-3h1"/>
+            </svg>
+        </div>
+        <div class="brand-text">
+            <h2>MedStock</h2>
+            <span>HEALTH MANAGEMENT</span>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+
+        <button class="nav-button active" onclick="showPage('dashboard')">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+                </svg>
+            </span>
+            <span>Dashboard</span>
+        </button>
+
+        <button class="nav-button" onclick="showPage('inventory')">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m10 3 8 4.5v9L10 21l-8-4.5v-9L10 3z"/>
+                    <path d="m2 7.5 8 4.5 8-4.5M10 12v9"/>
+                    <path d="M15 4.5 20 2l3 1.8v6l-5 2.7"/>
+                </svg>
+            </span>
+            <span>Medicine Inventory</span>
+        </button>
+
+        <button class="nav-button" onclick="showPage('alerts')">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 22 20H2L12 3z"/>
+                    <path d="M12 9v5M12 17h.01"/>
+                </svg>
+            </span>
+            <span>Medicine Alerts</span>
+        </button>
+
+        <button class="nav-button" onclick="showPage('reminders')">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </span>
+            <span>Medicine Reminders</span>
+        </button>
+
+        <button class="nav-button" onclick="showPage('doctors')">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3v5a4 4 0 0 0 8 0V3"/>
+                    <path d="M4 3h4M12 3h4"/>
+                    <path d="M10 12v2a4 4 0 0 0 8 0v-1"/>
+                    <circle cx="18" cy="10" r="2"/>
+                </svg>
+            </span>
+            <span>Doctor Consultation</span>
+        </button>
+
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+        <span class="heartbeat">♡</span>
+        <span>Stay Healthy</span>
+        <span class="footer-heart">♥</span>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to MedStock!</p>
+        </div>
+
+
+        <button id="enableNotifications" onclick="enableMedStockNotifications()">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+            <span>Enable Notifications</span>
+        </button>
+
+    </header>
+
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="cards">
+
+            <!-- TOTAL MEDICINES -->
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3h4"/>
+                        <path d="M10 3v5l-5.5 9.5A2.3 2.3 0 0 0 6.5 21h11a2.3 2.3 0 0 0 2-3.5L14 8V3"/>
+                        <path d="M8 13h8"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Total Medicines</h3>
+                    <h2 id="totalMedicines">0</h2>
+                </div>
+            </div>
+
+            <!-- LOW STOCK -->
+            <div class="card">
+                <div class="card-icon warning-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/>
+                        <path d="M12 9v5"/>
+                        <path d="M12 17.5h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Low Stock</h3>
+                    <h2 id="lowStock">0</h2>
+                </div>
+            </div>
+
+            <!-- APPOINTMENTS -->
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                        <path d="m9 15 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3>Appointments</h3>
+                    <h2 id="totalAppointments">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="welcome-panel">
+            <h3>Welcome to MedStock</h3>
+            <p>
+                Manage medicines, monitor stock levels, receive reminders
+                and organize doctor appointments in one place.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- MEDICINE INVENTORY -->
+    <section id="inventory" class="page hidden">
+
+        <h2>Medicine Inventory</h2>
+
+        <div class="form-area">
+            <input type="text" id="medicineName" placeholder="Medicine Name">
+            <input type="number" id="quantity" placeholder="Quantity" min="0">
+            <input type="date" id="expiry">
+
+            <button onclick="addMedicine()">Add Medicine</button>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Stock Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody id="medicineTable"></tbody>
+        </table>
+
+    </section>
+
+    <!-- ALERTS -->
+    <section id="alerts" class="page hidden">
+
+        <h2>Medicine Alerts</h2>
+        <div id="alertList"></div>
+
+    </section>
+
+    <!-- MEDICINE REMINDERS -->
+    <section id="reminders" class="page hidden">
+
+        <h2>Medicine Reminders</h2>
+
+        <div class="form-area">
+            <select id="reminderMedicine">
+                <option value="">Select Medicine</option>
+            </select>
+
+            <input type="time" id="reminderTime">
+
+            <button onclick="addReminder()">Set Reminder</button>
+        </div>
+
+        <h3>Saved Reminders</h3>
+        <ul id="reminderList"></ul>
+
+    </section>
+
+    <!-- DOCTOR CONSULTATION -->
+    <section id="doctors" class="page hidden">
+
+        <h2>Doctor Consultation</h2>
+
+        <div class="form-area">
+            <input type="text" id="patientName" placeholder="Patient Name">
+
+            <select id="doctor">
+                <option value="">Select Doctor</option>
+            </select>
+
+            <input type="date" id="appointmentDate">
+            <input type="time" id="appointmentTime">
+            <select id="appointmentType">
+                <option value="">Select Appointment Type</option>
+                <option value="Video">Video Appointment</option>
+                <option value="Offline">Offline Appointment</option>
+            </select>
+
+            <button onclick="bookAppointment()">Book Appointment</button>
+        </div>
+
+        <h3>Appointments</h3>
+        <ul id="appointmentList"></ul>
+
+    </section>
+
+
+    <!-- VIDEO CONSULTATION PAGE -->
+    <div id="consultation" class="page hidden">
+        <h2>Doctor Video Consultation</h2>
+        <p>Connect with your doctor through a video meeting.</p>
+
+        <div id="consultationMessage">
+            Select an appointment and click Join Video Consultation.
+        </div>
+
+        <div id="jitsiContainer"
+             style="width: 100%; height: 600px; margin-top: 20px;">
+        </div>
+
+        <button onclick="endConsultation()">
+            End Consultation
+        </button>
+    </div>
+
+</div>
+
+
+
+
+<script src="https://meet.jit.si/external_api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
